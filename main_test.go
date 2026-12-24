@@ -30,7 +30,7 @@ func TestKeysCommand(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"keys", path}, "key1: true\nkey2: true\nkey3: false\nkey4: true\n"},
+		{[]string{"keys", path}, "key1: <exists>\nkey2: <exists>\nkey3: <missing>\nkey4: <exists>\n"},
 		{[]string{"keys", "--var", path}, "key1: {{key1_value}}\nkey2: {{key2_value}}\nkey3: \nkey4: {{key4_value}}\n"},
 		{[]string{"keys", "--json", path}, "{\n  \"key1\": true,\n  \"key2\": true,\n  \"key3\": false,\n  \"key4\": true\n}\n"},
 		{[]string{"keys", "--json", "--var", path}, "{\n  \"key1\": \"{{key1_value}}\",\n  \"key2\": \"{{key2_value}}\",\n  \"key3\": \"\",\n  \"key4\": \"{{key4_value}}\"\n}\n"},

@@ -43,7 +43,7 @@ keys：
 Print every KEY in a .env file and whether its value is set (default: ./.env).
 Values themselves are not printed. Commented-out lines are skipped.
 
-Without --var, each line is KEY: true or KEY: false.
+Without --var, each line is KEY: <exists> or KEY: <missing>.
 With --var, a set value is printed as {{KEY_value}} and an empty value is left blank.
 
 Options:
@@ -56,7 +56,7 @@ Options:
 列出 .env 文件中的每个 KEY，以及它的值是否已设置（默认 ./.env）。
 不会打印值本身。被注释掉的行会跳过。
 
-不加 --var 时，每行是 KEY: true 或 KEY: false。
+不加 --var 时，每行是 KEY: <exists> 或 KEY: <missing>。
 加上 --var 时，已设置的值输出为 {{KEY_value}}，空值留空。
 
 选项：
