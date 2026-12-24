@@ -48,6 +48,38 @@ ee --help                   # prints the key list in the current language
 
 A path that does not exist yet stays uncreated until the first change is saved. `-m` / `--mask` hides values on start; `v` shows them again while the editor is open.
 
+### List keys
+
+`keys` prints every KEY in the file and whether its value is set. The values themselves are not printed. Commented-out lines are skipped. The default file is `./.env`. A missing file is treated as empty.
+
+```sh
+ee keys                     # KEY: true or KEY: false, one line each
+ee keys --json              # the same report as a JSON object
+ee keys --var               # KEY: {{KEY_value}} when the value is set
+ee keys --json --var        # the --var report as a JSON object
+ee keys .env.local          # list a chosen file
+```
+
+Without `--var`:
+
+```
+key1: true
+key2: true
+key3: false
+key4: true
+```
+
+With `--var`, a set value is replaced by `{{KEY_value}}` and an empty value is left blank:
+
+```
+key1: {{key1_value}}
+key2: {{key2_value}}
+key3: 
+key4: {{key4_value}}
+```
+
+`--json` uses the same fields: booleans without `--var`, and the `{{KEY_value}}` strings (or `""`) with `--var`.
+
 ### Keys
 
 The bottom of the screen shows the keys for the current mode. The full set:
@@ -78,7 +110,8 @@ Changes follow the same split as the program. File contents live in one package,
 
 | Path | Role |
 | --- | --- |
-| `main.go` | Reads `-m` / `--mask` and `-h` / `--help`, loads the file, and starts the interface. |
+| `main.go` | Reads `-m` / `--mask` and `-h` / `--help`, loads the file, and starts the interface. The `keys` command lists KEY names without opening the editor. |
+| `internal/keys` | Formats the `keys` listing as text or JSON. |
 | `internal/envfile` | Parses and writes the document. Untouched lines stay byte for byte. A save replaces the file atomically when the directory allows it, and keeps the previous mode and owner. It returns an error when the file on disk changed after it was loaded. |
 | `internal/tui` | Bubble Tea model. Each successful command saves immediately and pushes an undo snapshot. |
 | `internal/i18n` | Every string the user sees, in English and Chinese. Add one with `def(english, chinese)`. Tests require both sides to exist and to use the same formatting verbs. |
@@ -86,7 +119,7 @@ Changes follow the same split as the program. File contents live in one package,
 Go 1.24 is declared in `go.mod`.
 
 ```sh
-go test ./...          # parser, interface, and translations
+go test ./...          # parser, listing, interface, and translations
 go run . .env          # run this checkout against a file
 go build -o env-editor .
 ```
