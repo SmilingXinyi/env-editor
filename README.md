@@ -53,7 +53,7 @@ A path that does not exist yet stays uncreated until the first change is saved. 
 `keys` prints every KEY in the file and whether its value is set. The values themselves are not printed. Commented-out lines are skipped. The default file is `./.env`. A missing file is treated as empty.
 
 ```sh
-ee keys                     # KEY: true or KEY: false, one line each
+ee keys                     # KEY: <exists> or KEY: <missing>, one line each
 ee keys --json              # the same report as a JSON object
 ee keys --var               # KEY: {{KEY_value}} when the value is set
 ee keys --json --var        # the --var report as a JSON object
@@ -63,10 +63,10 @@ ee keys .env.local          # list a chosen file
 Without `--var`:
 
 ```
-key1: true
-key2: true
-key3: false
-key4: true
+key1: <exists>
+key2: <exists>
+key3: <missing>
+key4: <exists>
 ```
 
 With `--var`, a set value is replaced by `{{KEY_value}}` and an empty value is left blank:

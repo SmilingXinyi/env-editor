@@ -41,9 +41,9 @@ func textValue(it *envfile.Item, asVar bool) string {
 		return varRef(it)
 	}
 	if it.Value != "" {
-		return "true"
+		return "<exists>"
 	}
-	return "false"
+	return "<missing>"
 }
 
 func varRef(it *envfile.Item) string {

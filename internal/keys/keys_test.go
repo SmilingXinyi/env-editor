@@ -17,7 +17,7 @@ func TestTextPresence(t *testing.T) {
 	if err := Write(&buf, sample(), Options{}); err != nil {
 		t.Fatal(err)
 	}
-	want := "key1: true\nkey2: true\nkey3: false\nkey4: true\n"
+	want := "key1: <exists>\nkey2: <exists>\nkey3: <missing>\nkey4: <exists>\n"
 	if got := buf.String(); got != want {
 		t.Fatalf("got %q, want %q", got, want)
 	}
